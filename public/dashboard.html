@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <!-- Dashboard Page Template -->
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Project Dashboard</h1>
+        <p class="page-subtitle">
+          Create, edit, delete, and manage software projects, or launch any step of the ReqStudio workflow.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="load-sample-btn" class="btn btn-secondary hidden">
+          Load Sample CF313 Project
+        </button>
+        <button type="button" id="new-project-btn" class="btn btn-primary">
+          + New Project
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Project Pipeline Summary -->
+    <div id="pipeline-section" class="card hidden" style="margin-bottom:24px;"></div>
+
+    <!-- Projects List -->
+    <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:12px;">
+      Your Projects (<span id="project-count">0</span>)
+    </h3>
+    <div id="projects-container"></div>
+  </div>
+
+  <!-- Create / Edit Project Modal -->
+  <div id="project-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="project-modal-title">Create New Project</h3>
+        <button type="button" id="close-project-modal" class="btn btn-sm btn-secondary">&times;</button>
+      </div>
+      <form id="project-form" class="modal-body">
+        <input type="hidden" id="edit-project-id" />
+
+        <div class="form-group">
+          <label class="form-label" for="project-title-input">Project Title</label>
+          <input
+            id="project-title-input"
+            type="text"
+            class="form-input"
+            required
+            minlength="2"
+            placeholder="e.g., MediQueue – Hospital Appointment Management System"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="project-desc-input">Project Description</label>
+          <textarea
+            id="project-desc-input"
+            rows="6"
+            class="form-textarea"
+            required
+            minlength="10"
+            placeholder="Describe the target users, core features, business workflows, and performance/security expectations..."
+          ></textarea>
+          <div class="form-hint">
+            Tip: Write a clear multi-sentence description so "Analyze Project Description with AI" can extract comprehensive FR and NFR suggestions.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-project-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-project-btn" class="btn btn-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

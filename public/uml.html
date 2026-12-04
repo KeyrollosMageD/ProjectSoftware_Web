@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UML Diagrams — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Mermaid Library loaded from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">UML Diagram Generation</h1>
+        <p class="page-subtitle">
+          Generate Use Case, Class, and Sequence diagrams from saved requirements with Gemini AI, preview visually with Mermaid, edit the code, and save or download.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="generate-uml-btn" class="btn btn-primary">
+          Generate Use Case Diagram with AI
+        </button>
+      </div>
+    </div>
+
+    <div id="uml-error-banner" class="alert alert-error hidden"></div>
+
+    <div id="uml-workspace">
+      <!-- Diagram Type Tabs -->
+      <div class="grid-3" id="uml-type-tabs" style="margin-bottom:18px;">
+        <button type="button" class="card active-card" data-uml-type="UseCase" style="text-align:left;cursor:pointer;padding:16px;margin:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Use Case Diagram</strong>
+            <span class="badge badge-low" id="status-UseCase">Empty</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Actors, system boundary &amp; interactions</div>
+        </button>
+
+        <button type="button" class="card" data-uml-type="Class" style="text-align:left;cursor:pointer;padding:16px;margin:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Class Diagram</strong>
+            <span class="badge badge-low" id="status-Class">Empty</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Domain classes, attributes &amp; relationships</div>
+        </button>
+
+        <button type="button" class="card" data-uml-type="Sequence" style="text-align:left;cursor:pointer;padding:16px;margin:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Sequence Diagram</strong>
+            <span class="badge badge-low" id="status-Sequence">Empty</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">End-to-end message flow over time</div>
+        </button>
+      </div>
+
+      <!-- Diagram Editor & Preview Area -->
+      <div id="uml-empty-box" class="empty-state hidden">
+        <h3 id="uml-empty-title">No Diagram Generated Yet</h3>
+        <p id="uml-empty-desc">Click the Generate button above to create a Mermaid UML diagram from your saved requirements.</p>
+      </div>
+
+      <div id="uml-editor-area" class="hidden">
+        <div class="toolbar">
+          <input
+            id="diagram-title-input"
+            type="text"
+            class="form-input"
+            style="max-width:380px;font-weight:600;"
+            placeholder="Diagram Title"
+          />
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="save-diagram-btn" class="btn btn-sm btn-primary">Save Diagram</button>
+            <button type="button" id="download-png-btn" class="btn btn-sm btn-secondary">Download PNG</button>
+            <button type="button" id="download-svg-btn" class="btn btn-sm btn-secondary">Download SVG</button>
+            <button type="button" id="download-mmd-btn" class="btn btn-sm btn-secondary">Download .mmd</button>
+          </div>
+        </div>
+
+        <div class="uml-split">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:12px;text-transform:uppercase;color:var(--text-muted);">Visual Diagram (Mermaid)</strong>
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="zoom-out-btn" class="btn btn-sm btn-secondary">-</button>
+                <button type="button" id="zoom-reset-btn" class="btn btn-sm btn-secondary">100%</button>
+                <button type="button" id="zoom-in-btn" class="btn btn-sm btn-secondary">+</button>
+              </div>
+            </div>
+            <div class="mermaid-canvas">
+              <div id="mermaid-render-target"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:12px;text-transform:uppercase;color:var(--text-muted);">Mermaid Code</strong>
+              <button type="button" id="copy-code-btn" class="btn btn-sm btn-soft">Copy Code</button>
+            </div>
+            <textarea id="mermaid-code-input" class="code-editor" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/uml.js"></script>
+</body>
+</html>

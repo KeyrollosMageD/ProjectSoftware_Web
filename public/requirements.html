@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requirements — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Requirements Management</h1>
+        <p class="page-subtitle">
+          Create, edit, delete, and classify Functional (FR) and Non-Functional (NFR) requirements.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a href="/ai-analysis.html" class="btn btn-soft">Analyze Description with AI</a>
+        <button type="button" id="new-req-btn" class="btn btn-primary">+ Add Requirement</button>
+      </div>
+    </div>
+
+    <div id="req-workspace">
+      <div class="toolbar">
+        <div class="filter-pills" id="type-filters">
+          <button type="button" class="pill-btn active" data-type="ALL">All</button>
+          <button type="button" class="pill-btn" data-type="FR">Functional (FR)</button>
+          <button type="button" class="pill-btn" data-type="NFR">Non-Functional (NFR)</button>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <select id="priority-filter" class="form-select" style="width:auto;padding:6px 10px;font-size:12.5px;">
+            <option value="ALL">All Priorities</option>
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <input
+            id="search-input"
+            type="text"
+            class="form-input"
+            style="width:230px;padding:6px 10px;font-size:12.5px;"
+            placeholder="Search ID, title, text..."
+          />
+        </div>
+      </div>
+
+      <div id="req-table-container"></div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Requirement Modal -->
+  <div id="req-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="req-modal-title">Add Requirement</h3>
+        <button type="button" id="close-req-modal" class="btn btn-sm btn-secondary">&times;</button>
+      </div>
+      <form id="req-form" class="modal-body">
+        <input type="hidden" id="edit-req-id" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="req-type-select">Requirement Type</label>
+            <select id="req-type-select" class="form-select">
+              <option value="FR">FR — Functional Requirement</option>
+              <option value="NFR">NFR — Non-Functional Requirement</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="req-priority-select">Priority</label>
+            <select id="req-priority-select" class="form-select">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="req-code-input">Requirement ID (optional — auto-generates FR-001 / NFR-001)</label>
+          <input id="req-code-input" type="text" class="form-input mono" placeholder="Leave blank for automatic ID" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="req-title-input">Title</label>
+          <input id="req-title-input" type="text" class="form-input" required placeholder="e.g., Role-Based User Authentication" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="req-desc-input">Description</label>
+          <textarea id="req-desc-input" rows="4" class="form-textarea" required placeholder="The system shall..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-req-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-req-btn" class="btn btn-primary">Save Requirement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/requirements.js"></script>
+</body>
+</html>

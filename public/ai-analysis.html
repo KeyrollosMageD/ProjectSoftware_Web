@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Analysis — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">AI Requirements Analysis</h1>
+        <p class="page-subtitle">
+          Analyze your project description using Google Gemini AI, review the suggested requirements, choose FR or NFR for each, and save selected items.
+        </p>
+      </div>
+    </div>
+
+    <!-- Error / Missing Key Banner -->
+    <div id="ai-error-banner" class="alert alert-error hidden"></div>
+
+    <div id="analysis-workspace">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3 id="project-heading" style="font-size:16px;">Project Description</h3>
+            <span style="font-size:12px;color:var(--text-muted);">
+              Refine the project description below if needed before running AI analysis.
+            </span>
+          </div>
+          <span id="saved-summary" class="badge badge-low"></span>
+        </div>
+
+        <textarea id="description-textarea" rows="6" class="form-textarea"></textarea>
+
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button type="button" id="analyze-btn" class="btn btn-primary">
+            Analyze Project Description with AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Suggestions Review Card (shown after AI returns suggestions) -->
+      <div id="suggestions-card" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div>
+            <h3 style="font-size:17px;">
+              Suggested Requirements (<span id="selected-count">0</span> selected)
+            </h3>
+            <p style="font-size:12.5px;color:var(--text-secondary);">
+              Check the items you want to keep, edit any text, and choose <strong>FR</strong> or <strong>NFR</strong> for each suggestion.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="select-all-btn" class="btn btn-sm btn-secondary">Select All</button>
+            <button type="button" id="clear-all-btn" class="btn btn-sm btn-secondary">Clear All</button>
+            <button type="button" id="save-selected-btn" class="btn btn-sm btn-success">
+              Save Selected Requirements
+            </button>
+          </div>
+        </div>
+
+        <div id="suggestions-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ai-analysis.js"></script>
+</body>
+</html>

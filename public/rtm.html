@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traceability Matrix (RTM) — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Requirement Traceability Matrix (RTM)</h1>
+        <p class="page-subtitle">
+          Links each Requirement (FR / NFR) to its Verification Test Cases with coverage status (Covered, Partial, Not covered) and overall coverage percentage.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="sync-rtm-btn" class="btn btn-secondary">
+          Auto-Sync RTM
+        </button>
+        <button type="button" id="open-link-modal-btn" class="btn btn-primary">
+          + Link Requirement to Test Case
+        </button>
+      </div>
+    </div>
+
+    <div id="rtm-workspace">
+      <!-- Coverage Summary Card -->
+      <div id="coverage-summary-card" class="card" style="margin-bottom:20px;"></div>
+
+      <!-- Matrix Table -->
+      <div id="rtm-table-container"></div>
+    </div>
+  </div>
+
+  <!-- Create TraceLink Modal -->
+  <div id="link-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Link Requirement to Test Case</h3>
+        <button type="button" id="close-link-modal" class="btn btn-sm btn-secondary">&times;</button>
+      </div>
+      <form id="link-form" class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="link-req-select">Requirement</label>
+          <select id="link-req-select" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="link-tc-select">Test Case</label>
+          <select id="link-tc-select" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="link-status-select">Coverage Status</label>
+          <select id="link-status-select" class="form-select">
+            <option value="Covered">Covered</option>
+            <option value="Partial">Partial</option>
+            <option value="Not covered">Not covered</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="link-notes-input">Notes (optional)</label>
+          <input id="link-notes-input" type="text" class="form-input" placeholder="e.g., Verified happy path and validation rules" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-link-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-link-btn" class="btn btn-primary">Create TraceLink</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/rtm.js"></script>
+</body>
+</html>

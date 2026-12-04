@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRS Documentation &amp; Export — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Mermaid CDN (for visual UML rendering) & jsPDF + AutoTable CDN (for PDF export) -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">SRS Documentation &amp; Export</h1>
+        <p class="page-subtitle">
+          Preview the structured IEEE-830 Software Requirements Specification (Intro, Overall Description, FR, NFR, UML Diagrams, Test Cases, RTM) and export as PDF or DOCX.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="edit-srs-btn" class="btn btn-secondary">Edit Sections 1 &amp; 2</button>
+        <button type="button" id="export-pdf-btn" class="btn btn-pdf">
+          Export PDF
+        </button>
+        <button type="button" id="export-docx-btn" class="btn btn-primary">
+          Export DOCX
+        </button>
+      </div>
+    </div>
+
+    <div id="srs-workspace"></div>
+  </div>
+
+  <!-- Edit Narrative Sections Modal -->
+  <div id="srs-edit-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit SRS Sections 1 &amp; 2</h3>
+        <button type="button" id="close-srs-modal" class="btn btn-sm btn-secondary">&times;</button>
+      </div>
+      <form id="srs-edit-form" class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="srs-purpose-input">1.1 Purpose</label>
+          <textarea id="srs-purpose-input" rows="2" class="form-textarea"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="srs-scope-input">1.2 Scope</label>
+          <textarea id="srs-scope-input" rows="3" class="form-textarea"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="srs-perspective-input">2.1 Product Perspective</label>
+          <textarea id="srs-perspective-input" rows="2" class="form-textarea"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="srs-env-input">2.3 Operating Environment</label>
+          <textarea id="srs-env-input" rows="2" class="form-textarea"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-srs-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-srs-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/srs.js"></script>
+</body>
+</html>

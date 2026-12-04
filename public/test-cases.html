@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Cases — ReqStudio</title>
+  <!-- Apply saved theme (or OS prefers-color-scheme on first visit) before paint to prevent flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('reqstudio_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <div id="page-body" class="hidden">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Test Case Management</h1>
+        <p class="page-subtitle">
+          Create and organize test cases, or generate test cases with Gemini AI for every requirement. Accepting AI test cases automatically updates the RTM.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="generate-tc-btn" class="btn btn-primary">
+          Generate Test Cases with AI
+        </button>
+        <button type="button" id="new-tc-btn" class="btn btn-secondary">
+          + New Test Case
+        </button>
+      </div>
+    </div>
+
+    <div id="tc-error-banner" class="alert alert-error hidden"></div>
+
+    <div id="tc-workspace">
+      <!-- Pending AI Review Queue -->
+      <div id="pending-review-box" class="alert alert-warning hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:15px;">AI Review Queue (<span id="pending-count">0</span> Pending)</strong>
+            <div style="font-size:12.5px;margin-top:2px;">
+              Review each AI-generated test case below. Accepting a test case automatically creates a TraceLink in the RTM.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="accept-all-btn" class="btn btn-sm btn-success">Accept All Pending</button>
+            <button type="button" id="reject-all-btn" class="btn btn-sm btn-danger">Reject All</button>
+          </div>
+        </div>
+        <div id="pending-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <!-- Status Filter Pills -->
+      <div class="toolbar">
+        <div class="filter-pills" id="tc-status-filters">
+          <button type="button" class="pill-btn active" data-status="ALL">All</button>
+          <button type="button" class="pill-btn" data-status="Accepted">Accepted</button>
+          <button type="button" class="pill-btn" data-status="Pending Review">Pending Review</button>
+          <button type="button" class="pill-btn" data-status="Passed">Passed</button>
+          <button type="button" class="pill-btn" data-status="Failed">Failed</button>
+          <button type="button" class="pill-btn" data-status="Draft">Draft</button>
+          <button type="button" class="pill-btn" data-status="Rejected">Rejected</button>
+        </div>
+      </div>
+
+      <div id="tc-list-container"></div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Test Case Modal -->
+  <div id="tc-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="tc-modal-title">New Test Case</h3>
+        <button type="button" id="close-tc-modal" class="btn btn-sm btn-secondary">&times;</button>
+      </div>
+      <form id="tc-form" class="modal-body">
+        <input type="hidden" id="edit-tc-id" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="tc-req-select">Linked Requirement</label>
+            <select id="tc-req-select" class="form-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tc-status-select">Status</label>
+            <select id="tc-status-select" class="form-select">
+              <option value="Accepted">Accepted</option>
+              <option value="Passed">Passed</option>
+              <option value="Failed">Failed</option>
+              <option value="Draft">Draft</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tc-title-input">Test Case Title</label>
+          <input id="tc-title-input" type="text" class="form-input" required placeholder="e.g., Verify Invalid Login Credentials Rejection" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tc-steps-input">Execution Steps (one step per line)</label>
+          <textarea id="tc-steps-input" rows="4" class="form-textarea" required placeholder="Navigate to login page&#10;Enter invalid password&#10;Click Sign In"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tc-expected-input">Expected Result</label>
+          <textarea id="tc-expected-input" rows="2" class="form-textarea" required placeholder="System displays HTTP 401 error message and blocks login."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-tc-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-tc-btn" class="btn btn-primary">Save Test Case</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/test-cases.js"></script>
+</body>
+</html>
